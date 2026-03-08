@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>С 8 марта, мама Валерия! 💐</title>
+    <!-- Подключаем шрифт для красоты -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@300..700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Comfortaa', cursive, sans-serif;
+            background: linear-gradient(145deg, #fce4ec 0%, #ffe0f0 50%, #ffd9e8 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Анимированные сердечки и цветочки на фоне */
+        body::before {
+            content: '🌸🌺🌷🌹💐🌼🌻';
+            position: absolute;
+            top: 10px;
+            left: 0;
+            width: 100%;
+            font-size: 40px;
+            color: rgba(255, 182, 193, 0.2);
+            white-space: nowrap;
+            animation: moveFlowers 30s linear infinite;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        @keyframes moveFlowers {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        .floating-hearts {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .floating-hearts span {
+            position: absolute;
+            color: rgba(255, 105, 180, 0.2);
+            font-size: 24px;
+            animation: floatUp 8s infinite ease-in-out;
+            user-select: none;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.8; }
+            100% { transform: translateY(-20vh) rotate(360deg); opacity: 0; }
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: 60px 20px 60px 20px;
+            box-shadow: 0 20px 50px rgba(255, 105, 180, 0.3), 0 0 0 2px #fff8 inset, 0 0 0 4px #ffb6c1 inset;
+            padding: 40px 30px;
+            max-width: 600px;
+            width: 100%;
+            position: relative;
+            z-index: 10;
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            transition: all 0.3s;
+        }
+
+        /* Декоративные уголки - теперь точно не загораживают текст */
+        .card::before {
+            content: '💐';
+            position: absolute;
+            font-size: 45px;
+            opacity: 0.8;
+            filter: drop-shadow(0 4px 6px #ff9eb5);
+            top: -25px;
+            left: -35px;  /* Сдвинуто сильно влево */
+            transform: rotate(-20deg);
+            z-index: 5;
+        }
+
+        .card::after {
+            content: '🌷';
+            position: absolute;
+            font-size: 45px;
+            opacity: 0.8;
+            filter: drop-shadow(0 4px 6px #ff9eb5);
+            bottom: -25px;
+            right: -35px;  /* Сдвинуто сильно вправо */
+            transform: rotate(20deg);
+            z-index: 5;
+        }
+
+        /* Фоторамка сердечком */
+        .photo-frame {
+            width: 150px;
+            height: 150px;
+            margin: 0 auto 25px;
+            background: linear-gradient(45deg, #ff9a9e, #fad0c4, #fad0c4, #ff9a9e);
+            border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+            box-shadow: 0 15px 30px rgba(255, 64, 129, 0.4), 0 0 0 5px #fff, 0 0 0 8px #ffb7c5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 75px;
+            animation: morphing 5s infinite alternate;
+            border: 3px solid white;
+        }
+
+        @keyframes morphing {
+            0% { border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; }
+            50% { border-radius: 70% 30% 30% 70% / 60% 40% 60% 40%; }
+            100% { border-radius: 40% 60% 60% 40% / 50% 60% 40% 50%; }
+        }
+
+        .photo-frame span {
+            filter: drop-shadow(2px 4px 6px black);
+        }
+
+        h1 {
+            font-size: 2.4rem;
+            color: #c2185b;
+            text-align: center;
+            text-shadow: 2px 2px 0 #fff, 4px 4px 0 #f8bbd0;
+            margin-bottom: 10px;
+            line-height: 1.2;
+            word-wrap: break-word;
+        }
+
+        .sub-name {
+            text-align: center;
+            font-size: 1.6rem;
+            color: #ad1457;
+            background: rgba(255,255,240,0.6);
+            border-radius: 50px;
+            padding: 8px 20px;
+            display: inline-block;
+            margin: 0 auto 20px;
+            border: 2px dashed #ff80ab;
+            letter-spacing: 2px;
+            box-shadow: 0 4px 10px #ffb6c1;
+        }
+
+        .choose-block {
+            background: rgba(252, 228, 236, 0.7);
+            border-radius: 40px;
+            padding: 20px 15px;
+            margin: 25px 0;
+            border: 2px solid white;
+        }
+
+        label {
+            font-size: 1.2rem;
+            color: #880e4f;
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        select {
+            width: 100%;
+            padding: 15px 20px;
+            font-size: 1.2rem;
+            font-family: 'Comfortaa', cursive;
+            border: 3px solid #ff80ab;
+            border-radius: 60px;
+            background: white;
+            color: #880e4f;
+            outline: none;
+            cursor: pointer;
+            appearance: none;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="%23ff4081"><path d="M7 10l5 5 5-5z"/></svg>');
+            background-repeat: no-repeat;
+            background-position: right 20px center;
+            font-weight: bold;
+        }
+
+        select:hover {
+            border-color: #f50057;
+            box-shadow: 0 0 15px #ff9eb5;
+        }
+
+        .greeting-box {
+            background: #fff0f5;
+            padding: 25px 20px;
+            border-radius: 30px;
+            margin: 25px 0;
+            font-size: 1.4rem;
+            text-align: center;
+            color: #b34180;
+            border: 3px dotted #ffb6c1;
+            box-shadow: 0 4px 0 #ffb6c1;
+            min-height: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 500;
+            line-height: 1.6;
+            transition: 0.2s;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #ff80ab, #ff4081);
+            border: none;
+            padding: 18px 30px;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: white;
+            border-radius: 50px;
+            cursor: pointer;
+            width: 100%;
+            box-shadow: 0 10px 0 #b93a6b, 0 5px 20px #ff9eb5;
+            transition: all 0.07s ease;
+            font-family: 'Comfortaa', cursive;
+            letter-spacing: 1.5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            border: 2px solid #ffe0f0;
+            margin-bottom: 15px;
+        }
+
+        .btn:active {
+            transform: translateY(7px);
+            box-shadow: 0 3px 0 #b93a6b, 0 5px 15px #ff9eb5;
+        }
+
+        .btn span {
+            font-size: 2rem;
+        }
+
+        /* Конфетти (спрятано, будет работать через JS) */
+        .confetti-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 9999;
+        }
+
+        .confetti {
+            position: absolute;
+            width: 14px;
+            height: 14px;
+            background: red;
+            opacity: 0.8;
+            top: -20px;
+            border-radius: 2px;
+            box-shadow: 0 0 5px gold;
+        }
+
+        .signature {
+            text-align: center;
+            margin-top: 20px;
+            color: #b34180;
+            font-size: 1.1rem;
+            font-weight: bold;
+        }
+
+        .heart-bullet {
+            display: inline-block;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Плавающие сердечки и цветочки -->
+    <div class="floating-hearts" id="floating-hearts"></div>
+
+    <div class="card">
+        <!-- Фоторамка -->
+        <div class="photo-frame">
+            <span><img src="1.jpg"  width="100px" srcset=""></span> <!-- Здесь вместо иконки можно представить фото мамы -->
+        </div>
+
+        <!-- Именное поздравление -->
+        <h1>С 8 марта, <br> мама Валерия!</h1>
+        <div class="sub-name">от Данила 💌</div>
+
+        <!-- Блок выбора -->
+        <div class="choose-block">
+            <label for="personSelect">🌷 Выберите, кого поздравить:</label>
+            <select id="personSelect">
+                <option value="Мама Валерия">💖 Мама Валерия</option>
+                <option value="Бабушка">🌺 Бабушка</option>
+                <option value="Сестра">🌸 Сестра</option>
+                <option value="Подруга">🌼 Подруга</option>
+                <option value="Тётя">🌷 Тётя</option>
+            </select>
+        </div>
+
+        <!-- Поле для поздравления -->
+        <div class="greeting-box" id="greetingDisplay">
+            🌹 С днём весны и красоты! 🌹
+        </div>
+
+        <!-- Кнопка с сюрпризом -->
+        <button class="btn" id="surpriseBtn">
+            <span>✨</span> Волшебная кнопка <span>✨</span>
+        </button>
+
+        <!-- Подпись и атрибутика -->
+        <div class="signature">
+            <span class="heart-bullet">❤️</span> С любовью, твой Данил <span class="heart-bullet">❤️</span>
+        </div>
+        <div style="text-align: center; margin-top: 10px; font-size: 1.3rem;">
+            💐🌷🌹🌸🌼🌻
+        </div>
+    </div>
+
+    <!-- Контейнер для конфетти -->
+    <div class="confetti-container" id="confettiContainer"></div>
+
+    <script>
+        (function() {
+            // Массив поздравлений (универсальные, тёплые)
+            const greetings = [
+                "🌷 С 8 Марта! Пусть каждый день дарит море цветов, улыбок и тепла!",
+                "🌸 Желаю весеннего настроения, ярких эмоций и огромного счастья!",
+                "🌺 Будь самой красивой, самой любимой и самой счастливой!",
+                "🌼 Пусть в душе всегда цветёт весна, а сердце согревает любовь!",
+                "💐 С праздником! Пусть исполняются самые заветные желания!",
+                "🌹 Сияй ярко, как солнце, и радуй нас своей красотой!",
+                "🌻 Пусть жизнь дарит только приятные сюрпризы и радостные события!",
+                "💖 Оставайся такой же нежной, удивительной и прекрасной!",
+                "🎉 С международным женским днём! Море тебе улыбок и цветов!",
+                "✨ Пусть этот день запомнится смехом, подарками и комплиментами!"
+            ];
+
+            const personSelect = document.getElementById('personSelect');
+            const greetingDisplay = document.getElementById('greetingDisplay');
+            const surpriseBtn = document.getElementById('surpriseBtn');
+            const confettiContainer = document.getElementById('confettiContainer');
+
+            // Функция для создания конфетти (цветы, сердечки, конфеты)
+            function launchConfetti() {
+                const colors = ['#ff80ab', '#ff4081', '#f8bbd0', '#ff9eb5', '#c44569', '#e84342', '#f79f1f', '#ffc0cb', '#ffb8b8', '#cf6f9e'];
+                const icons = ['🌸', '🌼', '🌺', '🌷', '🌹', '💐', '❤️', '🧡', '💛', '💚', '💙', '💜', '🍬', '🍭', '✨', '🎀']; // цветы, сердечки, конфетки
+
+                for (let i = 0; i < 70; i++) { // количество частиц
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti';
+                    
+                    // Случайное положение
+                    const left = Math.random() * 100; // %
+                    const size = Math.floor(Math.random() * 18) + 10; // 10-28px
+                    
+                    // Фон: либо цвет, либо иконка (эмуляция конфет)
+                    if (Math.random() > 0.3) { 
+                        // цветные кружочки/квадратики
+                        confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+                        confetti.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+                        confetti.style.width = size + 'px';
+                        confetti.style.height = size + 'px';
+                    } else {
+                        // конфетка в виде emoji (псевдо-конфетти)
+                        confetti.style.background = 'transparent';
+                        confetti.style.fontSize = size + 'px';
+                        confetti.style.width = 'auto';
+                        confetti.style.height = 'auto';
+                        confetti.innerText = icons[Math.floor(Math.random() * icons.length)];
+                    }
+                    
+                    confetti.style.left = left + '%';
+                    confetti.style.top = '-10px';
+                    confetti.style.position = 'absolute';
+                    confetti.style.zIndex = 9999;
+                    confetti.style.pointerEvents = 'none';
+                    
+                    // Случайное вращение
+                    const angle = Math.random() * 360;
+                    confetti.style.transform = `rotate(${angle}deg)`;
+
+                    // Анимация падения
+                    const duration = Math.random() * 3 + 2; // 2-5 секунд
+                    const delay = Math.random() * 0.5;
+                    confetti.style.animation = `fall ${duration}s linear ${delay}s forwards`;
+                    
+                    confettiContainer.appendChild(confetti);
+
+                    // Удаляем через анимацию
+                    setTimeout(() => {
+                        if (confetti.parentNode) confetti.remove();
+                    }, (duration + delay) * 1000);
+                }
+
+                // Добавляем ключевые кадры анимации падения, если их нет
+                if (!document.getElementById('confettiStyle')) {
+                    const style = document.createElement('style');
+                    style.id = 'confettiStyle';
+                    style.innerHTML = `
+                        @keyframes fall {
+                            0% { transform: translateY(-10px) rotate(0deg); opacity: 1; }
+                            70% { opacity: 1; }
+                            100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+                        }
+                    `;
+                    document.head.appendChild(style);
+                }
+            }
+
+            // Функция для обновления поздравления с выбором имени
+            function updateGreeting() {
+                const selectedPerson = personSelect.value;
+                const randomGreeting = greetings[Math.floor(Math.random() * greetings.length)];
+                
+                // Убираем "Мама Валерия" если выбрана не мама, но оставляем обращение в тексте
+                let finalText = '';
+                if (selectedPerson === 'Мама Валерия') {
+                    finalText = `💖 Мамочка Валерия! ${randomGreeting}`;
+                } else if (selectedPerson === 'Бабушка') {
+                    finalText = `🌺 Дорогая бабушка! ${randomGreeting}`;
+                } else if (selectedPerson === 'Сестра') {
+                    finalText = `🌸 Любимая сестрёнка! ${randomGreeting}`;
+                } else if (selectedPerson === 'Подруга') {
+                    finalText = `🌼 Самая лучшая подруга! ${randomGreeting}`;
+                } else if (selectedPerson === 'Тётя') {
+                    finalText = `🌷 Милая тётя! ${randomGreeting}`;
+                } else {
+                    finalText = `💐 С праздником! ${randomGreeting}`;
+                }
+                
+                greetingDisplay.innerHTML = finalText;
+            }
+
+            // Обработчик кнопки: показать поздравление + конфетти
+            surpriseBtn.addEventListener('click', () => {
+                updateGreeting();          // Меняем текст
+                launchConfetti();           // Разлетаются конфеты, цветы, сердечки
+            });
+
+            // Небольшая предзагрузка: добавим несколько плавающих элементов на фон
+            function initFloatingElements() {
+                const container = document.getElementById('floating-hearts');
+                for (let i = 0; i < 12; i++) {
+                    const span = document.createElement('span');
+                    span.innerHTML = ['🌸', '🌼', '🌺', '❤️', '🌷', '🌹', '💐', '🍫', '🍬'][Math.floor(Math.random() * 9)];
+                    span.style.left = Math.random() * 100 + '%';
+                    span.style.animationDuration = (Math.random() * 6 + 5) + 's';
+                    span.style.fontSize = (Math.random() * 30 + 20) + 'px';
+                    span.style.opacity = 0.2 + Math.random() * 0.2;
+                    span.style.animationDelay = Math.random() * 5 + 's';
+                    container.appendChild(span);
+                }
+            }
+
+            initFloatingElements();
+
+            // При первом посещении покажем нежное сообщение для мамы
+            greetingDisplay.innerHTML = `🌹 Мамочка Валерия! С 8 Марта! Ты лучше всех! 🌹`;
+        })();
+    </script>
+</body>
+</html>
